@@ -1,0 +1,28 @@
+services:
+  web:
+    build:
+      context: ./client
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+
+  api:
+    build:
+      context: ./server
+    ports:
+      - "8080:8080"
+    depends_on:
+      - ml-component
+    environment:
+      MongoDb__ConnectionString: ${MONGO_CONNECTION_STRING}
+      MongoDb__DatabaseName: ${MONGO_DATABASE}
+      ML_SERVICE_URL: http://ml-component:8001
+  # MongoDB Connection Has To Be Checked During Deployment 
+  mongo:
+    image: mongo:8
+  ml-component:
+    build:
+      context: ./ml-component
+    ports:
+      - "8001:8001"
